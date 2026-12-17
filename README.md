@@ -90,3 +90,5 @@
 ## 📄 License
 
 MIT License. Crafted for movie lovers, streamers, and cinephiles worldwide.
+
+&copy; MaskedOps 2026
