@@ -1,5 +1,6 @@
 'use client';
 
+import Image from "next/image";
 import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroBanner from '@/components/HeroBanner';
@@ -507,7 +508,10 @@ export default function Home() {
         <p>
           Spanning the history of cinema from Metropolis 1927 to future 2026+ releases. Powered by The Movie Database TMDB API.
         </p>
-        <p>&copy; MaskedOps 2026</p>
+        <div className="flex items-center justify-center gap-2">
+          <Image src="/black-ninja.svg" alt="" width={37} height={40} unoptimized />
+          <p>&copy; MaskedOps 2026</p>
+        </div>
       </footer>
     </div>
   );

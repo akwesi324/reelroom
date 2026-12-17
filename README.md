@@ -91,4 +91,4 @@
 
 MIT License. Crafted for movie lovers, streamers, and cinephiles worldwide.
 
-&copy; MaskedOps 2026
+<img src="public/black-ninja.svg" alt="" width="44" align="middle"> &copy; MaskedOps 2026
