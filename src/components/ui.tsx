@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { films, facts, type Film } from '@/lib/films';
+import Stage from './Stage';
 
 export function Icon({ name }: { name: 'search' | 'play' | 'pause' | 'people' | 'save' | 'saved' | 'sound' | 'mute' | 'full' }) {
   const d: Record<string, ReactNode> = {
@@ -103,7 +104,7 @@ export function Home({ feature }: { feature: Film }) {
         <div><p>Tonight&rsquo;s feature, free and in full</p><h1>{feature.title}</h1><p className="lead">{feature.about}</p>
           <div className="actions"><Link className="btn" href={`/film/${feature.slug}`}><Icon name="play" />Watch now</Link><Link className="btn line" href={`/room#${feature.slug}`}><Icon name="people" />Watch with friends</Link></div></div>
         <Poster film={feature} eager />
-      </div></section>
+      </div><span className="beam" aria-hidden="true" /><Stage className="reel" /></section>
       <div className="wrap" style={{ paddingBottom: 90 }}>
         {going.length > 0 && <section className="section"><h2>Carry on watching</h2><Shelf list={going} /></section>}
         <section className="section"><h2>Full films, free to watch</h2><p className="lead">Classics whose copyright has ended, so anyone may watch and share them.</p>

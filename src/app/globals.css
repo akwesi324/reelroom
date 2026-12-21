@@ -67,6 +67,13 @@ main:focus { outline: 0; }
 .tonight .actions { margin-top: 28px; }
 .tonight .poster { rotate: 1.5deg; box-shadow: 0 30px 60px -18px #000; }
 
+/* The projector: the reel turns in the dark, and its beam is what lights the poster. */
+.tonight { min-height: min(860px, calc(100svh - 69px)); display: grid; align-items: center; }
+.tonight .wrap { z-index: 3; }
+.tonight .reel { position: absolute; right: max(-16vw, -240px); top: 50%; z-index: 1; width: min(118svh, 74vw); aspect-ratio: 1; translate: 0 -54%; }
+.tonight .beam { position: absolute; inset: -6% 16% -6% -6%; z-index: 2; clip-path: polygon(100% 42%, 100% 48%, 0 100%, 0 0); background: linear-gradient(90deg, #ffe9c900, #ffe9c93b); filter: blur(22px); pointer-events: none; }
+.tonight .poster { justify-self: end; width: min(300px, 100%); margin-right: 7vw; box-shadow: 0 0 90px #ffdca838, 0 34px 60px -16px #000; }
+
 /* Films */
 .section { padding-top: 60px; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
@@ -134,7 +141,7 @@ main:focus { outline: 0; }
 
 @media (max-width: 900px) {
   .tonight .wrap { grid-template-columns: minmax(0, 1fr); }
-  .tonight .poster { width: 180px; order: -1; }
+  .tonight { min-height: 0; } .tonight .poster { justify-self: start; margin: 0; width: 180px; order: -1; } .tonight .reel { width: 108vw; right: -44vw; top: 30%; } .tonight .beam { display: none; }
   .detail { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .detail > .poster { width: 190px; }
   .room { grid-template-columns: minmax(0, 1fr); }
