@@ -1,29 +1,24 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import { Big_Shoulders, Figtree } from 'next/font/google';
+import { Shell } from '@/components/ui';
+import './globals.css';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const display = Big_Shoulders({ variable: '--font-display', subsets: ['latin'], weight: ['700', '800'], adjustFontFallback: false });
+const text = Figtree({ variable: '--font-text', subsets: ['latin'] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+const about = 'Watch classic films free and in full, on your own or in step with friends, with a chat beside the screen. No account needed.';
 export const metadata: Metadata = {
-  title: "ReelRoom — Netflix UI • IMDb Intelligence • Discord Lounge • Twitch Stream",
-  description: "The ultimate movie streaming discovery and watch party platform. Browse films, explore IMDb-grade data, chat in live Discord-style lounges, and sync watchparties like on Twitch.",
+  metadataBase: new URL('https://reelroom-ashen.vercel.app'),
+  title: { default: 'ReelRoom: free classic films to watch together', template: '%s | ReelRoom' },
+  description: about,
+  openGraph: { siteName: 'ReelRoom', type: 'website', description: about },
 };
+export const viewport: Viewport = { themeColor: '#120c0d' };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
+      <body><Shell>{children}</Shell></body>
     </html>
   );
 }
