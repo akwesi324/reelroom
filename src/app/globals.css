@@ -182,3 +182,69 @@ main:focus { outline: 0; }
 .news .dim a { color: inherit; }
 .upcoming .small { margin-top: 40px; font-size: 14px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Upgrade: menu, browse, tabs, marks, upcoming dates ---- */
+.menu-btn { display: none; margin-left: auto; width: 46px; height: 46px; place-items: center; border: 1px solid var(--rail); border-radius: 8px; background: none; color: var(--cream); }
+.menu-btn .icon { width: 22px; height: 22px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.more { color: var(--dim); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+.chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--rail); border-radius: 999px; color: var(--cream); text-decoration: none; }
+.chips a:hover { background: var(--seat); }
+.browse-bar { display: grid; gap: 18px; margin: 24px 0 14px; }
+.selects { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; }
+.field select, .field textarea { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px; background: var(--seat); color: var(--cream); font: inherit; font-weight: 400; }
+.selects .field { min-width: 170px; flex: 1 1 170px; }
+.tick { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; font-weight: 600; }
+.tick input { width: 20px; height: 20px; accent-color: var(--velvet); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 26px 0 22px; border-bottom: 1px solid var(--rail); }
+.tabs button { min-height: 48px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--dim); font-weight: 600; }
+.tabs button[aria-selected='true'] { color: var(--cream); border-bottom-color: var(--velvet); }
+.link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--cream); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+.link .icon { width: 18px; height: 18px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 15px; }
+.btn.small { min-height: 40px; padding: 4px 14px; font-size: 15px; }
+.tools { display: grid; gap: 14px; margin: 22px 0 4px; }
+.tools .actions { align-items: center; }
+.stars { display: inline-flex; gap: 2px; }
+.stars button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--dim); }
+.stars button.on { color: #f5b62e; }
+.stars .icon { width: 26px; height: 26px; }
+.note-field { max-width: 560px; }
+.poster .seen { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--velvet); color: #fff; }
+.poster .seen .icon { width: 18px; height: 18px; }
+.poster { position: relative; }
+.saved-trailers { display: grid; gap: 14px; padding: 0; list-style: none; }
+.saved-trailers li { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--rail); }
+.saved-trailers a { display: flex; align-items: center; gap: 14px; color: var(--cream); text-decoration: none; min-width: 0; }
+.saved-trailers img { width: 128px; height: 72px; object-fit: cover; border-radius: 6px; flex: none; }
+.saved-trailers a > span { display: grid; gap: 2px; min-width: 0; }
+.dates { display: grid; padding: 0; list-style: none; }
+.dates li { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rail); }
+.dates time { font-family: var(--display); font-size: 22px; font-weight: 800; }
+.dates a { color: var(--cream); }
+.backup .actions { margin-top: 14px; }
+.foot-links a { color: var(--dim); }
+@media (max-width: 720px) {
+  .menu-btn { display: grid; }
+  .top nav { display: none; }
+  .top nav[data-open='true'] { display: flex; flex-direction: column; flex: 1 1 100%; margin: 4px 0 8px; }
+  .top nav[data-open='true'] a { min-height: 46px; display: flex; align-items: center; }
+  .dates li { grid-template-columns: minmax(0, 1fr); }
+  .dates .btn { justify-self: start; }
+  .saved-trailers img { width: 96px; height: 54px; }
+}
+
+/* Every film: the Wikidata catalogue */
+.cat-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 24px 0 12px; }
+.cat-form .field { flex: 1 1 260px; }
+.cat-form .field.year { flex: 0 1 120px; }
+.cat-form .field input { width: 100%; min-height: 50px; padding: 0 15px; border: 1px solid var(--edge); border-radius: 6px; background: var(--seat); color: var(--cream); font: inherit; }
+.cat-list { display: grid; padding: 0; margin: 12px 0 18px; list-style: none; }
+.cat-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rail); }
+.cat-title { font-weight: 600; overflow-wrap: anywhere; }
+.cat-title a { color: var(--cream); }
+.cat-links { display: flex; gap: 14px; font-size: 15px; }
+.cat-links a { color: var(--dim); }
+.tag { padding: 2px 9px; border-radius: 999px; background: var(--velvet); color: #fff !important; text-decoration: none; }
+@media (max-width: 720px) { .cat-list li { grid-template-columns: minmax(0, 1fr); } }

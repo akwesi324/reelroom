@@ -6,8 +6,24 @@ import { cacheLife } from 'next/cache';
  * links are kept, and every item links back to where it came from. Trailers are the studios' own
  * uploads, played through YouTube's privacy-enhanced embed. Refreshed every hour by Next's cache.
  */
-export interface Trailer { id: string; title: string; studio: string; at: string }
-export interface Story { title: string; link: string; source: string; at: string; snippet: string }
+export interface Trailer { id: string; title: string; studio: string; at: string; opens?: string }
+export interface Story { title: string; link: string; source: string; at: string; snippet: string; opens?: string }
+
+/** A release date written in a title, such as "In Theatres April 30, 2027" or "Only in theaters April 2".
+ *  A date without a year is taken as the next time that day comes round after the item was published. */
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const WHEN = /\b(?:in (?:theaters|theatres|cinemas)|only in (?:theaters|theatres|cinemas)|coming|arrives?|premieres?|out|streaming|on (?:netflix|prime video|disney\+|max|hulu|apple tv\+?)|releases?|opens?)\b[^|\n]{0,24}?\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d\d))?/i;
+export function opensOn(title: string, published: string) {
+  const m = title.match(WHEN); if (!m) return undefined;
+  const month = MONTHS.findIndex((x) => x.startsWith(m[1].toLowerCase().slice(0, 3))), day = Number(m[2]);
+  if (month < 0 || day < 1 || day > 31) return undefined;
+  const from = new Date(Date.parse(published) || Date.now());
+  let year = m[3] ? Number(m[3]) : from.getUTCFullYear();
+  let d = new Date(Date.UTC(year, month, day));
+  if (!m[3] && d.getTime() < from.getTime() - 86400e3) d = new Date(Date.UTC(++year, month, day));
+  if (d.getUTCMonth() !== month || d.getTime() < Date.now() - 86400e3 || year > from.getUTCFullYear() + 3) return undefined;
+  return d.toISOString().slice(0, 10);
+}
 
 const NEWS: [string, string][] = [
   ['Variety', 'https://variety.com/v/film/feed/'],
@@ -61,7 +77,7 @@ async function stories(): Promise<Story[]> {
       title: tag(item, 'title'), link: safeLink(tag(item, 'link')), source,
       at: iso(tag(item, 'pubDate') || tag(item, 'dc:date')),
       snippet: short(tag(item, 'description')),
-    })).filter(s => s.title && s.link && fresh(s.at) && AHEAD.test(s.title) && !NOT.test(s.title));
+    })).filter(s => s.title && s.link && fresh(s.at) && AHEAD.test(s.title) && !NOT.test(s.title)).map(s => ({ ...s, opens: opensOn(s.title, s.at) }));
   }).map(p => p.catch(() => [] as Story[])));
   const seen = new Set<string>();
   return lists.flat().sort((a, b) => b.at.localeCompare(a.at)).filter(s => { const k = s.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60); return !seen.has(k) && seen.add(k); }).slice(0, 40);
@@ -72,10 +88,13 @@ async function trailers(): Promise<Trailer[]> {
     const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel}`);
     return [...xml.matchAll(/<entry>[\s\S]*?<\/entry>/g)].map(([e]): Trailer => ({
       id: tag(e, 'yt:videoId'), title: tag(e, 'title'), studio, at: iso(tag(e, 'published')),
-    })).filter(t => /^[\w-]{11}$/.test(t.id) && /\b(trailer|teaser)\b/i.test(t.title) && fresh(t.at));
+    })).filter(t => /^[\w-]{11}$/.test(t.id) && /\b(trailer|teaser)\b/i.test(t.title) && fresh(t.at)).map(t => ({ ...t, opens: opensOn(t.title, t.at) }));
   }).map(p => p.catch(() => [] as Trailer[])));
-  return lists.flat().sort((a, b) => b.at.localeCompare(a.at)).slice(0, 24);
+  return lists.flat().sort((a, b) => b.at.localeCompare(a.at)).slice(0, 36);
 }
+
+export const STUDIO_NAMES = STUDIOS.map(([n]) => n);
+export const SOURCE_NAMES = NEWS.map(([n]) => n);
 
 export async function upcoming() {
   'use cache';

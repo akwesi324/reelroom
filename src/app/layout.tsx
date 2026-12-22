@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, Figtree } from 'next/font/google';
-import { Shell } from '@/components/ui';
+import { Shell } from '@/components/Shell';
 import './globals.css';
 
 const display = Big_Shoulders({ variable: '--font-display', subsets: ['latin'], weight: ['700', '800'], adjustFontFallback: false });

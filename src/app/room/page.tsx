@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Room } from '@/components/Watch';
-import { Poster, useHash } from '@/components/ui';
+import { Poster } from '@/components/cards';
+import { useHash } from '@/lib/store';
 import { films } from '@/lib/films';
 
 /* The room's code stays after the "#", so it is never sent to a server log or another site.

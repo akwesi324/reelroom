@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Film } from '@/lib/films';
-import { Icon, keepPlace, placeIn, SaveButton, useKept } from './ui';
+import { Icon } from './Icon';
+import { SaveButton } from './cards';
+import { keepPlace, placeIn, useKept } from '@/lib/store';
 
 const clock = (s: number) => `${s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor((s % 3600) / 60)).padStart(2, '0') : Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 

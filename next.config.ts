@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The film catalogue is read from disk by its API route, so it has to travel with that function.
+  outputFileTracingIncludes: { '/api/catalogue': ['./data/catalogue.tsv.gz'] },
   headers: async () => [{
     source: '/:path*',
     headers: [
