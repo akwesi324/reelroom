@@ -78,7 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="top"><div className="wrap">
         <Link className="wordmark" href="/">Reel<span>Room</span></Link>
-        <nav aria-label="Main">{[['/', 'Films'], ['/room', 'Watch together'], ['/list', 'My list']].map(([to, label]) => path === to ? <a key={to} href={to} aria-current="page">{label}</a> : <Link key={to} href={to}>{label}</Link>)}</nav>
+        <nav aria-label="Main">{[['/', 'Films'], ['/upcoming', 'Upcoming'], ['/room', 'Watch together'], ['/list', 'My list']].map(([to, label]) => path === to ? <a key={to} href={to} aria-current="page">{label}</a> : <Link key={to} href={to}>{label}</Link>)}</nav>
         <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); const q = String(new FormData(e.currentTarget).get('q')).trim(); if (q) { const h = '#' + encodeURIComponent(q); if (path === '/search') window.location.hash = h; else router.push('/search' + h); } }}>
           <Icon name="search" /><input key={asked} name="q" type="search" defaultValue={asked} placeholder="Title, director or star" aria-label="Search films" enterKeyHint="search" />
         </form>
