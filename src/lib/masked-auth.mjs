@@ -37,7 +37,8 @@ let dummy = null;
 
 export function makeAuth({ q, signupCode, app = 'app', secure = true }) {
   let ready = null;
-  const setup = () => (ready ??= (async () => { for (const s of SCHEMA) await q(s, []); })().catch(e => { ready = null; throw e; }));
+  // Two first requests can race to create the same table; Postgres then reports a duplicate, which is harmless.
+  const setup = () => (ready ??= (async () => { for (const s of SCHEMA) { try { await q(s, []); } catch (e) { if (e?.code !== '23505' && e?.code !== '42P07') throw e; } } })().catch(e => { ready = null; throw e; }));
 
   async function limit(key, max, seconds) {
     const [r] = await q(`insert into masked_limits (key, n, resets_at) values ($1, 1, now() + $2 * interval '1 second')
