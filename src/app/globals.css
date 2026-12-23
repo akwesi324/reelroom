@@ -248,3 +248,5 @@ main:focus { outline: 0; }
 .cat-links a { color: var(--dim); }
 .tag { padding: 2px 9px; border-radius: 999px; background: var(--velvet); color: #fff !important; text-decoration: none; }
 @media (max-width: 720px) { .cat-list li { grid-template-columns: minmax(0, 1fr); } }
+
+.linkish { min-height: 44px; padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

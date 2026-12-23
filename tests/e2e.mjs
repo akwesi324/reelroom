@@ -11,16 +11,26 @@ const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'star
 for (let i = 0; i < 60; i++) { try { if ((await fetch(U)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const b = await chromium.launch({ channel: 'chrome' });
-const tab = async (o = {}) => { const c = await b.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, ...o }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); return p; };
+// The tests run without a database, so a signed-in visitor is stood in for by answering the "who am I" call.
+const signedIn = (c) => c.route('**/api/auth?call=me', (r) => r.fulfill({ json: { user: { id: 'test', username: 'tester' } } }));
+const tab = async (o = {}, guest = false) => { const c = await b.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, ...o }); if (!guest) { await signedIn(c); await c.addInitScript(() => localStorage.setItem('masked-guide:reelroom:test', '1')); } const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); return p; };
 const over = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
 try {
   const p = await tab();
 
+  // Sign-in: the front page and shared watch rooms are open; everything else asks for an account
+  { const g = await tab({}, true);
+    await g.goto(U); await g.waitForSelector('h1'); ok('the front page is open without an account', await g.locator('text=Surprise me').count() === 1 && !(await g.locator('.mg-gate').count()));
+    await g.goto(U + '/browse'); ok('browsing asks you to sign in', await g.locator('.mg-gate input[name=username]').waitFor().then(() => 1, () => 0) && await g.locator('.shelf').count() === 0);
+    await g.click('.mg-tabs button:has-text("I have an invite")'); ok('joining asks for an invite code', await g.locator('.mg-gate input[name=code]').count() === 1);
+    await g.goto(U + '/room#abcdefgh'); await g.waitForTimeout(800); ok('a room link opens without an account', !(await g.locator('.mg-gate').count()));
+    await g.context().close(); }
+
   // Home
   await p.goto(U); await p.waitForSelector('h1');
   ok('home has a daily feature, Surprise me and genre links', await p.locator('text=Surprise me').count() === 1 && await p.locator('.chips a[href^="/genre/"]').count() > 5);
-  await p.click('text=Surprise me'); await p.waitForURL(/\/film\//);
+  await p.click('text=Surprise me'); await p.waitForURL(/\/film\//); await p.locator('text=Watch the film').or(p.locator('text=Carry on from')).first().waitFor().catch(() => {});
   ok('Surprise me opens a free film', await p.locator('text=Watch the film').count() + await p.locator('text=Carry on from').count() >= 1, p.url());
 
   // Browse with filters kept in the address
